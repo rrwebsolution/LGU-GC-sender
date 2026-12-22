@@ -340,6 +340,39 @@ document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>{
 });
 dark.addEventListener('change',showTheme);
 showTheme();
+// Setup guide.
+$('guidebtn').onclick=()=>$('guide').showModal();
+$('guideclose').onclick=()=>$('guide').close();
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))$('guide').close()});
+// Export the GC list to a file, and import it on another computer.
+$('export').onclick=()=>{
+  const gcs=sorted().map(v=>({name:v.name||'',link:v.link,on:v.on!==false}));
+  if(!gcs.length)return say('There are no GCs to export yet.');
+  const blob=new Blob([JSON.stringify({app:'multiple-gc-sender',version:1,exported:new Date().toISOString(),gcs},null,2)],{type:'application/json'});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:'gc-list.json'});
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  say('Exported '+gcs.length+' GC'+(gcs.length>1?'s':'')+' to gc-list.json.');
+};
+$('import').onclick=()=>$('importfile').click();
+$('importfile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let data;
+  try{data=JSON.parse(await f.text())}catch{return say('That file is not a GC list. Choose the gc-list.json made by Export list.')}
+  const list=Array.isArray(data)?data:Array.isArray(data&&data.gcs)?data.gcs:null;
+  if(!list)return say('That file is not a GC list. Choose the gc-list.json made by Export list.');
+  const byLink=new Map([...items].map(([id,v])=>[v.link,id]));
+  let t=Date.now(),added=0,named=0,bad=0;const noname=[];
+  for(const g of list){
+    const link=g&&okLink(String(g.link||'')),name=String((g&&g.name)||'').trim().slice(0,100);
+    if(!link){bad++;continue}
+    const have=byLink.get(link);
+    if(have){if(name&&!items.get(have).name){patch(have,{name});named++}continue}
+    const id='g'+(t++).toString(36)+Math.random().toString(36).slice(2,6);
+    save(id,{name,link,at:t,on:g.on!==false,done:null});byLink.set(link,id);added++;if(!name)noname.push(id);
+  }
+  say('Imported: '+added+' new GC'+(added===1?'':'s')+(named?', '+named+' names filled in':'')+'.'+(list.length-added-bad-named>0?' '+(list.length-added-bad-named)+' were already in your list.':'')+(bad?' '+bad+' had no valid link.':''));
+  if(noname.length&&server)setTimeout(()=>getNames(noname),1500);
+};
 // Load the saved list and draft, then draw the page.
 try{
   const s=JSON.parse(localStorage.getItem(LS)||'{}');

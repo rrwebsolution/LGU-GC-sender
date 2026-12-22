@@ -11,9 +11,12 @@
 <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
 <div><h1>Multiple GC sender</h1>
 <p class="sub">Write one announcement, then send it to each LGU group chat in turn.</p></div>
+<div class="tools">
+<button type="button" id="guidebtn" class="guidebtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Setup guide</button>
 <div class="theme" role="group" aria-label="Theme">
 <button type="button" data-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
 <button type="button" data-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button>
+</div>
 </div>
 </header>
 
@@ -28,6 +31,11 @@
 <p id="adderr" role="alert" hidden></p>
 <div><button class="red" id="addbtn">Save to list</button></div>
 <p class="mute">You can also write a name before the link: <code>LGU Sample, https://…</code></p>
+<div class="move">
+<p><b>Move your list to another computer</b></p>
+<div class="row"><button type="button" id="export">Export list</button><button type="button" id="import">Import list</button><input type="file" id="importfile" accept=".json,application/json" hidden></div>
+<p class="mute">Export saves your GCs to a file. On the other computer, Import adds the ones it does not have yet.</p>
+</div>
 </form>
 
 <section class="send card">
@@ -63,6 +71,45 @@
 </section>
 </div>
 </main>
+<dialog id="guide" aria-labelledby="guidetitle">
+<div class="g-head"><h2 id="guidetitle">Setup guide</h2><button type="button" id="guideclose" class="icon" aria-label="Close" title="Close">×</button></div>
+<div class="g-body">
+<section>
+<h3>Use on a new computer</h3>
+<p class="mute">Needed once on each computer for Send to all, attachments and GC names. Without it, this site still sends one GC at a time.</p>
+<ol class="steps">
+<li><span>Download the app: <a href="https://github.com/rrwebsolution/LGU-GC-sender/archive/refs/heads/master.zip">Download ZIP</a>, then right-click the file and choose <b>Extract All</b>.</span></li>
+<li><span>Open the extracted folder and double-click <b>setup.bat</b>. If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</span></li>
+<li><span>If it says Node.js is not installed, install it from the page that opens (LTS), then double-click <b>setup.bat</b> again.</span></li>
+<li><span>When it says <b>Done</b>, this site opens. Reload it if Send to all does not show.</span></li>
+<li><span>If the browser asks to let this site reach devices on your network, click <b>Allow</b>.</span></li>
+<li><span>The first time you use Send to all, log in to Facebook in the Edge window that opens. It stays logged in.</span></li>
+</ol>
+<p class="mute">After that, nothing needs to be run: the app starts by itself, hidden, when you log in to Windows.</p>
+</section>
+<section>
+<h3>Move your GC list</h3>
+<ol class="steps">
+<li><span>On the computer that has the list, click <b>Export list</b> (under Add GCs). A file named <code>gc-list.json</code> is saved.</span></li>
+<li><span>Copy the file to the other computer (USB, email or chat).</span></li>
+<li><span>There, click <b>Import list</b> and choose the file. GCs already in the list are not added twice.</span></li>
+</ol>
+</section>
+<section>
+<h3>Send to all</h3>
+<ul class="dots">
+<li>Write your message. Type <code>@LGU</code> where each GC’s name should go.</li>
+<li>Attach photos or files if needed, then click <b>Send to all</b>.</li>
+<li>Do not use the Edge window while it sends. The bar at the bottom shows who was sent to.</li>
+<li>Facebook does not allow automated messages from a personal account and may restrict it. Keep the list to your real GCs.</li>
+</ul>
+</section>
+<section>
+<h3>Stop or remove the app on a computer</h3>
+<p class="mute">In the app folder, run <code>npm run autostart:off</code>. It stops the app and it no longer starts with Windows.</p>
+</section>
+</div>
+</dialog>
 <aside id="progress" class="progress" role="region" aria-label="Sending progress" hidden>
 <div class="p-head"><b id="p-title">Sending…</b><span id="p-count" class="mute"></span><button type="button" id="p-stop">Stop</button><button type="button" id="p-close" class="icon" aria-label="Close" title="Close" hidden>×</button></div>
 <div class="p-bar" aria-hidden="true"><span id="p-fill"></span></div>

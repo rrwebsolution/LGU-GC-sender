@@ -48,7 +48,10 @@ label{font-weight:700;display:block;margin-bottom:8px}
 .hero{position:relative;overflow:hidden;display:flex;gap:18px;align-items:center;padding:28px clamp(20px,4vw,36px) 32px;border-radius:calc(var(--r) + 6px);color:#fff;background:radial-gradient(circle at 92% 10%,rgb(252 209 22/.35),transparent 30%),linear-gradient(120deg,var(--navy),#2547b8 60%,#3a5bd0);box-shadow:var(--shadow)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#0038a8 0 33.3%,var(--red) 33.3% 66.6%,var(--sun) 66.6%)}
 .logo{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.25);backdrop-filter:blur(4px)}
-.theme{margin-left:auto;align-self:flex-start;display:flex;gap:2px;padding:4px;border-radius:12px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.25);position:relative;z-index:1}
+.tools{margin-left:auto;align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1}
+.guidebtn{min-height:44px;padding:6px 14px;font-size:14px;border-radius:12px;color:#fff;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.25)}
+.guidebtn:hover{background:rgb(255 255 255/.24);border-color:rgb(255 255 255/.4)}
+.theme{display:flex;gap:2px;padding:4px;border-radius:12px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.25);position:relative;z-index:1}
 .theme button{min-height:34px;padding:6px 12px;font-size:14px;gap:6px;border:0;border-radius:9px;background:none;color:rgb(255 255 255/.85);box-shadow:none}
 .theme button:hover{background:rgb(255 255 255/.14);color:#fff}
 .theme button[aria-pressed=true]{background:#fff;color:var(--navy)}
@@ -153,6 +156,22 @@ ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 #adderr{color:var(--err);font-weight:600;background:color-mix(in srgb,var(--err) 10%,transparent);padding:10px 12px;border-radius:10px}
 #addbtn{width:100%}
 
+/* Move list (Export / Import) */
+.move{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.move button{flex:1}
+/* Setup guide */
+#guide{width:min(720px,calc(100% - 24px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 64px -20px rgb(15 23 42/.5)}
+#guide::backdrop{background:rgb(10 15 30/.55);backdrop-filter:blur(2px)}
+.g-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:var(--card);border-bottom:1px solid var(--line)}
+#guideclose{min-height:36px;width:36px;padding:0;border-color:transparent;background:none;color:var(--mute);font-size:22px}
+.g-body{padding:6px 22px 22px;display:grid;gap:4px}
+.g-body section{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.g-body section:last-child{border-bottom:0}
+.g-body h3{margin:0;font-size:17px}
+.g-body a{color:var(--blue);font-weight:700}
+.g-body .steps li span{padding-top:3px}
+.dots{margin:0;padding-left:20px;display:grid;gap:6px;list-style:disc}
+.dots li::marker{color:var(--blue)}
 /* Progress bar at the bottom while sending */
 .progress{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;width:min(920px,calc(100% - 24px));padding:14px 16px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px -16px rgb(15 23 42/.45);display:grid;gap:10px}
 .p-head{display:flex;align-items:center;gap:12px}
@@ -177,6 +196,6 @@ body:has(.progress:not([hidden])) main{padding-bottom:180px}
 @media(max-width:1180px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"send send" "add list"}}
 @media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr);grid-template-areas:"send" "list" "add"}}
 @media(max-width:640px){
-  .hero{padding:22px 20px 26px;flex-wrap:wrap}.logo{width:48px;height:48px}.theme{margin-left:0;order:3}
+  .hero{padding:22px 20px 26px;flex-wrap:wrap}.logo{width:48px;height:48px}.tools{margin-left:0;order:3;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -11,6 +11,15 @@ Use another port with `PORT=4000` (PowerShell: `$env:PORT=4000; npm run dev`).
 
 Needs Node and Microsoft Edge (or Google Chrome) on this computer.
 
+## Set up another computer
+1. Download the app (on GitHub: Code, Download ZIP) and extract it.
+2. Double-click `setup.bat`. It checks Node.js (and opens its download page if missing), runs `npm install`,
+   and turns on auto-start. Then it opens the Vercel site.
+3. The first time you use Send to all, log in to Facebook in the Edge window.
+
+To move the GC list: **Export list** (under Add GCs) on one computer, then **Import list** on the other.
+GCs already in the list are not added twice. The same steps are in the site's **Setup guide**.
+
 ## Start by itself with Windows
 So you never have to run `npm run dev`:
 
@@ -73,6 +82,7 @@ The GC list is saved in each browser and site, so it does not carry over between
 - `app.js`: GC list, Send, Send to all progress, counter, saving
 - `server.js`: local server; only reachable from this computer, and only this page can start sending
 - `messenger.js`: controls Edge to send the messages
+- `setup.bat`: one-click setup on a new Windows computer
 - `autostart.js`: turns starting with Windows on or off
 - `config.json`: websites (your hosted copy) allowed to use the local app
 
