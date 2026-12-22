@@ -141,7 +141,14 @@ ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:800;font-size:14px}
-#bulk{min-height:130px;display:block}
+/* GC links box with line numbers: one link per numbered line */
+.numbered{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:light-dark(#fbfcfe,#0f141c);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.numbered:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.gutter{padding:12px 8px 12px 12px;min-width:38px;text-align:right;font:600 13px/24px var(--font);color:var(--mute);background:var(--soft);border-right:1px solid var(--line);white-space:pre;overflow:hidden;user-select:none;font-variant-numeric:tabular-nums}
+#bulk{min-height:168px;display:block;border:0;border-radius:0;background:none;box-shadow:none;line-height:24px;font-size:14px;white-space:pre;overflow-x:auto;resize:vertical}
+#bulk:focus{box-shadow:none}
+#linkcount{margin-top:6px}
+#linkcount:empty{display:none}
 #adderr{color:var(--err);font-weight:600;background:color-mix(in srgb,var(--err) 10%,transparent);padding:10px 12px;border-radius:10px}
 #addbtn{width:100%}
 

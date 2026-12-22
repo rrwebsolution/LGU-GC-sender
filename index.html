@@ -21,7 +21,8 @@
 <h2>Add GCs</h2>
 <ol class="steps"><li>Open Microsoft Edge and go to facebook.com/messages.</li><li>Open the GC, then copy the link from Edge's address bar.</li><li>Paste it here, one GC link per line, then click Save to list.</li></ol>
 <div><label for="bulk">GC links</label>
-<textarea id="bulk" placeholder="https://www.facebook.com/messages/t/1234567890&#10;https://www.facebook.com/messages/t/9876543210"></textarea>
+<div class="numbered"><div id="lines" class="gutter" aria-hidden="true">1</div><textarea id="bulk" wrap="off" spellcheck="false" aria-describedby="linkcount" placeholder="https://www.facebook.com/messages/t/1234567890&#10;https://www.facebook.com/messages/t/9876543210"></textarea></div>
+<p id="linkcount" class="mute"></p>
 <p class="mute hint">After saving, the GC names are filled in for you (an Edge window opens for a moment). You can change any name in the list.</p></div>
 <p id="adderr" role="alert" hidden></p>
 <div><button class="red" id="addbtn">Save to list</button></div>

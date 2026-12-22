@@ -56,7 +56,7 @@ function mk(id){
   ni.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ni.blur()}};
   li.onclick=e=>{const t=e.target.closest('[data-a]'),a=t&&t.dataset.a,v=items.get(id);if(!a||!v)return;
     if(a==='undo'){live.delete(id);patch(id,{done:null,sent:null})}
-    if(a==='edit'){editing=id;$('bulk').value=v.name?v.name+', '+v.link:v.link;$('addbtn').textContent='Save changes';$('bulk').focus()}
+    if(a==='edit'){editing=id;$('bulk').value=v.name?v.name+', '+v.link:v.link;$('addbtn').textContent='Save changes';numberLines();$('bulk').focus()}
     if(a==='del'){const b=t;if(b.dataset.sure){if(editing===id)endEdit();save(id,null)}else{b.dataset.sure=1;b.title='Click again to remove';b.setAttribute('aria-label','Click again to remove');say('Click the red bin again to remove '+(v.name||'this GC')+'.');setTimeout(()=>{delete b.dataset.sure;b.title='Remove';b.setAttribute('aria-label','Remove')},4000)}}};
   return li;
 }
@@ -148,7 +148,17 @@ $('text').addEventListener('keydown',e=>{
 });
 $('text').addEventListener('click',mention);
 $('text').addEventListener('blur',()=>setTimeout(hideMenu,100));
-function endEdit(){editing=null;$('bulk').value='';$('addbtn').textContent='Save to list'}
+function endEdit(){editing=null;$('bulk').value='';$('addbtn').textContent='Save to list';numberLines()}
+// GC links box: number each line, and count the links.
+function numberLines(){
+  const ta=$('bulk'),lines=ta.value.split('\n');
+  $('lines').textContent=lines.map((_,i)=>i+1).join('\n');
+  $('lines').scrollTop=ta.scrollTop;
+  const n=lines.filter(l=>/https:\/\/\S+/.test(l)).length;
+  $('linkcount').textContent=n?n+' GC link'+(n>1?'s':'')+' ready to save':'';
+}
+$('bulk').addEventListener('input',numberLines);
+$('bulk').addEventListener('scroll',()=>{$('lines').scrollTop=$('bulk').scrollTop});
 // Add GCs from the form: one "name, link" per line.
 $('add').onsubmit=e=>{
   e.preventDefault();const er=$('adderr');er.hidden=true;
@@ -168,7 +178,7 @@ $('add').onsubmit=e=>{
   good.forEach(g=>{if(have.has(g.link)){dup++;return}have.add(g.link);const id='g'+(t++).toString(36)+Math.random().toString(36).slice(2,6);save(id,{name:g.name,link:g.link,at:t,on:true,done:null});if(!g.name)added.push(id)});
   // Fill in the GC names for you.
   if(added.length&&server)getNames(added);
-  $('bulk').value=bad.join('\n');
+  $('bulk').value=bad.join('\n');numberLines();
   if(bad.length)fail('These lines were not saved. Each needs a Messenger or Facebook link.');
   else if(dup)fail(dup+' already in your list, so not added again.');
 };
