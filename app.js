@@ -206,10 +206,33 @@ function show(j){
     else{live.set(id,r.state==='failed'?(r.error||'Not sent.'):r.state);if(r.state==='failed')failed++;if(r.state==='sending')cur=items.get(id)}
   }
   draw();
+  progress(j,sent,failed,n,cur);
   if(j.running){say(j.note||('Sending '+Math.min(sent+failed+1,n)+' of '+n+(cur&&cur.name?': '+cur.name:'')+'… Leave the Edge window open.'));return true}
   say((j.note&&j.note!=='Stopped.'?j.note+' ':'')+(j.note==='Stopped.'?'Stopped. ':'')+'Sent '+sent+' of '+n+'.'+(failed?' '+failed+' failed; see the list.':''));
   return false;
 }
+// Progress bar at the bottom of the screen: how many are done, and who was sent to.
+function progress(j,sent,failed,n,cur){
+  const box=$('progress');
+  if(!n){box.hidden=true;return}
+  const done=sent+failed;
+  box.hidden=false;box.classList.toggle('finished',!j.running);
+  $('p-title').textContent=j.running?(j.note||('Sending to '+(cur?(cur.name||'a GC'):'…'))):(j.note==='Stopped.'?'Stopped':'Finished');
+  $('p-count').textContent=sent+' of '+n+' sent'+(failed?' · '+failed+' failed':'');
+  $('p-fill').style.width=(100*done/n)+'%';
+  $('p-close').hidden=j.running;$('p-stop').hidden=!j.running;
+  const icon={sent:'✓',failed:'✕',sending:'',waiting:''};
+  $('p-list').replaceChildren(...Object.entries(j.results||{}).filter(([id])=>items.has(id)).map(([id,r])=>{
+    const li=document.createElement('li'),v=items.get(id);
+    li.className=r.state;
+    li.title=r.state==='failed'?(r.error||'Not sent.'):r.state==='sent'?'Sent':r.state==='sending'?'Sending now':'In line';
+    li.append(Object.assign(document.createElement('i'),{textContent:icon[r.state]||'',ariaHidden:'true'}),(v.name||'Unnamed GC'));
+    return li;
+  }));
+  $('p-list').querySelector('.sending')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+$('p-close').onclick=()=>{$('progress').hidden=true};
+$('p-stop').onclick=()=>{if(sending)$('sendall').click()};
 async function poll(){
   try{const j=await api('status');if(show(j))return setTimeout(poll,1000)}catch{say('Lost contact with the app. Is npm run dev still running?')}
   setSending(false);
