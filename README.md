@@ -41,6 +41,13 @@ If a name is not found, type it yourself.
 The Send button on each GC (and the button under Send to all) copies the message and opens the GC.
 Press Ctrl+V, then Enter in Messenger. This also works when `index.html` is opened directly, without the server.
 
+## Deploy to Vercel
+`vercel.json` deploys the page only (`index.html`, `app.js`, `style.css`); `.vercelignore` leaves out the server.
+On Vercel the page works one GC at a time (Send copies the message and opens the GC).
+Send to all, attaching files and reading GC names need the server and Edge on your own computer,
+so they only appear when you run `npm run dev`. The GC list is saved in each browser, so it does not
+carry over between your computer and the Vercel site.
+
 ## Files
 - `index.html`: page structure and text
 - `style.css`: colors and layout (colors are at the top, in `:root`)
