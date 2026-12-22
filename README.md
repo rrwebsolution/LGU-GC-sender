@@ -11,6 +11,16 @@ Use another port with `PORT=4000` (PowerShell: `$env:PORT=4000; npm run dev`).
 
 Needs Node and Microsoft Edge (or Google Chrome) on this computer.
 
+## Start by itself with Windows
+So you never have to run `npm run dev`:
+
+    npm run autostart:on     (once)
+
+The app then starts hidden each time you log in to Windows, and right away. Open http://localhost:3000
+or your Vercel site and Send to all is ready. Output goes to `%LOCALAPPDATA%\lgu-gc-sender\server.log`.
+After updating the app's files, run `npm run autostart:off` then `npm run autostart:on` to restart it.
+To stop it for good: `npm run autostart:off`.
+
 ## Send to all
 Sends the announcement to every selected GC that has not been sent yet:
 
@@ -43,10 +53,19 @@ Press Ctrl+V, then Enter in Messenger. This also works when `index.html` is open
 
 ## Deploy to Vercel
 `vercel.json` deploys the page only (`index.html`, `app.js`, `style.css`); `.vercelignore` leaves out the server.
-On Vercel the page works one GC at a time (Send copies the message and opens the GC).
-Send to all, attaching files and reading GC names need the server and Edge on your own computer,
-so they only appear when you run `npm run dev`. The GC list is saved in each browser, so it does not
-carry over between your computer and the Vercel site.
+
+Send to all, attachments and GC names still run on your computer. To use them from the Vercel site:
+1. Put your Vercel address in `config.json`:
+
+       { "allowedOrigins": ["https://your-app.vercel.app"] }
+
+2. Run `npm run dev` on your computer, then open (or reload) the Vercel site in Edge or Chrome.
+   The first time, the browser asks to let the site reach your computer or local network: allow it.
+
+Only the addresses in `config.json` can use the local app, so other websites cannot send from your account.
+If the local app is not running, the Vercel site works one GC at a time, and the browser console shows one
+failed request to localhost; that is expected. If you run the app on another port, open the site with `?port=4000`.
+The GC list is saved in each browser and site, so it does not carry over between localhost and the Vercel site.
 
 ## Files
 - `index.html`: page structure and text
@@ -54,6 +73,8 @@ carry over between your computer and the Vercel site.
 - `app.js`: GC list, Send, Send to all progress, counter, saving
 - `server.js`: local server; only reachable from this computer, and only this page can start sending
 - `messenger.js`: controls Edge to send the messages
+- `autostart.js`: turns starting with Windows on or off
+- `config.json`: websites (your hosted copy) allowed to use the local app
 
 ## Data
 Saved in the browser's localStorage under `lgu-gc-sender`:

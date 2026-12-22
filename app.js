@@ -190,7 +190,9 @@ $('add').onsubmit=e=>{
   else if(dup)fail(dup+' already in your list, so not added again.');
 };
 // Send to all: the local server opens each GC in Edge and sends the message for you.
-const api=(p,body)=>fetch('/api/'+p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error||'Error');return j}));
+// On this computer the app is at the same address; on a hosted copy (Vercel) it is the local app at localhost:3000.
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),BASE=LOCAL?'':'http://localhost:'+(+new URLSearchParams(location.search).get('port')||3000);
+const api=(p,body)=>fetch(BASE+'/api/'+p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),targetAddressSpace:LOCAL?undefined:'loopback'}:{targetAddressSpace:LOCAL?undefined:'loopback'}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error||'Error');return j}));
 function setSending(on){
   sending=on;const b=$('sendall');
   b.textContent=on?'Stop sending':'Send to all';b.classList.toggle('stop',on);
@@ -228,7 +230,7 @@ $('sendall').onclick=async()=>{
     const ids=[];
     for(const [i,f] of files.entries()){
       say('Preparing file '+(i+1)+' of '+files.length+'…');
-      const r=await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(f.name+': '+(j.error||'Error'));return j}));
+      const r=await fetch(BASE+'/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f,targetAddressSpace:LOCAL?undefined:'loopback'}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(f.name+': '+(j.error||'Error'));return j}));
       ids.push(r.id);
     }
     await api('send-all',{files:ids,items:todo.map(v=>({id:v.id,link:okLink(v.link),text:fill(v.name)}))});
@@ -298,8 +300,10 @@ $('getnames').onclick=()=>{
   getNames(ids);
 };
 // Send to all needs the local server (npm run dev); hide it when the page is opened as a file.
-// Only on this computer (npm run dev). On a hosted site such as Vercel there is no server, so do not ask.
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))api('status').then(j=>{server=true;$('getnames').hidden=false;$('sendall').hidden=false;$('sendhint').hidden=false;$('attach').hidden=false;$('next').classList.remove('red');if(j.running){setSending(true);poll()}}).catch(()=>{});
+// Send to all, attachments and GC names need the local app (npm run dev) on this computer.
+// On a hosted copy (Vercel) they appear when the local app is running and lists this site in config.json.
+if(location.protocol.startsWith('http')&&(LOCAL||location.protocol==='https:'))api('status').then(j=>{server=true;$('getnames').hidden=false;$('sendall').hidden=false;$('sendhint').hidden=false;$('attach').hidden=false;$('next').classList.remove('red');if(j.running){setSending(true);poll()}})
+  .catch(()=>{if(!LOCAL){$('sendhint').hidden=false;$('sendhint').textContent='To use Send to all, attachments and GC names here, run npm run dev on your computer, then reload this page.'}});
 // Theme: Light or Dark, saved in this browser. Until one is picked, it follows the computer's setting.
 const dark=matchMedia('(prefers-color-scheme: dark)');
 function showTheme(){

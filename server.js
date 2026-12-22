@@ -43,6 +43,12 @@ function saveUpload(req, name) {
   });
 }
 const hosts = new Set([`localhost:${port}`, `127.0.0.1:${port}`]);
+// Websites allowed to use this app, besides the page on this computer: your own hosted copy (for example on Vercel).
+// Listed in config.json as "allowedOrigins", e.g. ["https://my-lgu-gc-sender.vercel.app"].
+let allowed = [];
+try { allowed = (JSON.parse(fs.readFileSync(path.join(root, 'config.json'), 'utf8')).allowedOrigins || []).map(o => new URL(o).origin); }
+catch (e) { if (e.code !== 'ENOENT') console.log('config.json could not be read: ' + e.message); }
+const okOrigin = o => !!o && (hosts.has(o.replace(/^https?:\/\//, '')) || allowed.includes(o));
 const okLink = s => { try { const u = new URL(s); return u.protocol === 'https:' && /(^|\.)(facebook\.com|messenger\.com|m\.me)$/.test(u.hostname) && u.pathname.length > 1; } catch { return false; } };
 
 const send = (res, code, body) => {
@@ -62,7 +68,18 @@ function readJson(req) {
 async function api(req, res, p) {
   // Block other websites from using this server (they would send messages from your account).
   if (!hosts.has(req.headers.host)) return send(res, 403, { error: 'Forbidden' });
-  if (req.method === 'POST' && !(req.headers.origin && hosts.has(req.headers.origin.replace(/^https?:\/\//, '')))) return send(res, 403, { error: 'Forbidden' });
+  const origin = req.headers.origin;
+  if (origin && !okOrigin(origin)) return send(res, 403, { error: 'Forbidden' });
+  if (req.method === 'POST' && !origin) return send(res, 403, { error: 'Forbidden' });
+  // Let your hosted copy read the answers (CORS), including Chrome's check for pages that reach this computer.
+  if (origin && allowed.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, { 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Private-Network': 'true', 'Access-Control-Max-Age': '600' });
+      return res.end();
+    }
+  }
 
   if (p === '/api/status' && req.method === 'GET') return send(res, 200, messenger.job);
   if (p === '/api/stop' && req.method === 'POST') { messenger.stop(); return send(res, 200, { ok: true }); }
@@ -112,9 +129,14 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': files[p], 'Cache-Control': 'no-store' });
     res.end(data);
   });
+}).on('error', e => {
+  // Already running (for example started by auto-start): nothing more to do.
+  if (e.code === 'EADDRINUSE') { console.log(`The app is already running at http://localhost:${port}`); process.exit(0); }
+  throw e;
 }).listen(port, '127.0.0.1', () => {
   const url = `http://localhost:${port}`;
   console.log(`LGU GC sender running at ${url}  (Ctrl+C to stop)`);
+  if (allowed.length) console.log('Also usable from: ' + allowed.join(', '));
   if (process.env.NO_OPEN) return;
   const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open ${url}` : `xdg-open ${url}`;
   exec(cmd, () => {});

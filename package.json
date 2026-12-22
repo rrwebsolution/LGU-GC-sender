@@ -5,7 +5,9 @@
   "description": "Copy an announcement and open each LGU group chat.",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "autostart:on": "node autostart.js on",
+    "autostart:off": "node autostart.js off"
   },
   "dependencies": {
     "playwright-core": "^1.66.1"
