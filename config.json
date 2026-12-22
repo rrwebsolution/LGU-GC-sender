@@ -1,3 +1,6 @@
 {
-  "allowedOrigins": []
+  "allowedOrigins": [
+    "https://lgu-gc-sender.vercel.app",
+    "https://lgu-gc-sender-rrwebsolutions-projects.vercel.app"
+  ]
 }
