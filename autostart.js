@@ -10,7 +10,8 @@ if (process.platform !== 'win32') { console.log('Auto-start is only set up for W
 const root = __dirname;
 const port = Number(process.env.PORT) || 3000;
 const startup = path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup');
-const script = path.join(startup, 'LGU GC sender.vbs');
+const script = path.join(startup, 'Multiple GC sender.vbs');
+const oldScript = path.join(startup, 'LGU GC sender.vbs'); // name used before the app was renamed
 const logDir = path.join(process.env.LOCALAPPDATA || root, 'lgu-gc-sender');
 const log = path.join(logDir, 'server.log');
 const vbs = s => s.replace(/"/g, '""');
@@ -28,11 +29,14 @@ function running() {
 }
 
 const mode = process.argv[2];
+// Remove the startup file made under the old name.
+if (fs.existsSync(oldScript)) fs.unlinkSync(oldScript);
+
 if (mode === 'on') {
   fs.mkdirSync(logDir, { recursive: true });
   const cmd = `cmd /c cd /d "${root}" && set NO_OPEN=1&& set PORT=${port}&& "${process.execPath}" server.js >> "${log}" 2>&1`;
   fs.writeFileSync(script, [
-    "' Starts LGU GC sender hidden at log in. Made by: npm run autostart:on",
+    "' Starts Multiple GC sender hidden at log in. Made by: npm run autostart:on",
     'CreateObject("WScript.Shell").Run "' + vbs(cmd) + '", 0, False',
     '',
   ].join('\r\n'));

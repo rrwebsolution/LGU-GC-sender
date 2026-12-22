@@ -135,7 +135,7 @@ http.createServer((req, res) => {
   throw e;
 }).listen(port, '127.0.0.1', () => {
   const url = `http://localhost:${port}`;
-  console.log(`LGU GC sender running at ${url}  (Ctrl+C to stop)`);
+  console.log(`Multiple GC sender running at ${url}  (Ctrl+C to stop)`);
   if (allowed.length) console.log('Also usable from: ' + allowed.join(', '));
   if (process.env.NO_OPEN) return;
   const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open ${url}` : `xdg-open ${url}`;

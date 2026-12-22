@@ -1,4 +1,4 @@
-# LGU GC sender
+# Multiple GC sender
 
 Write one announcement and send it to each LGU Messenger group chat.
 
