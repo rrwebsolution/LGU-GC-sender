@@ -1,0 +1,13 @@
+{
+  "name": "lgu-gc-sender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Copy an announcement and open each LGU group chat.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

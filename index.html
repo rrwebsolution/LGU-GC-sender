@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LGU GC sender</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('lgu-gc-sender-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head><body><main>
+<header class="hero">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
+<div><h1>LGU GC sender</h1>
+<p class="sub">Write one announcement, then send it to each LGU group chat in turn.</p></div>
+<div class="theme" role="group" aria-label="Theme">
+<button type="button" data-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button>
+<button type="button" data-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dark</button>
+</div>
+</header>
+
+<div class="grid3">
+<form id="add" class="card">
+<h2>Add GCs</h2>
+<ol class="steps"><li>Open Microsoft Edge and go to facebook.com/messages.</li><li>Open the GC, then copy the link from Edge's address bar.</li><li>Paste it here, one GC link per line, then click Save to list.</li></ol>
+<div><label for="bulk">GC links</label>
+<textarea id="bulk" placeholder="https://www.facebook.com/messages/t/1234567890&#10;https://www.facebook.com/messages/t/9876543210"></textarea>
+<p class="mute hint">After saving, the GC names are filled in for you (an Edge window opens for a moment). You can change any name in the list.</p></div>
+<p id="adderr" role="alert" hidden></p>
+<div><button class="red" id="addbtn">Save to list</button></div>
+<p class="mute">You can also write a name before the link: <code>LGU Sample, https://…</code></p>
+</form>
+
+<section class="send card">
+<div class="count">
+<div id="left">0</div>
+<p id="leftlab">GCs left</p>
+<div class="bar" aria-hidden="true"><span id="bar"></span></div>
+</div>
+<div class="compose">
+<h2><label for="text">Announcement or message</label></h2>
+<div class="ta-wrap">
+<textarea id="text" placeholder="Type or paste your announcement or message here…" aria-autocomplete="list" aria-controls="mention"></textarea>
+<ul id="mention" role="listbox" aria-label="LGU names" hidden></ul>
+</div>
+<p class="mute hint">Write <code>@LGU</code> where the GC's name should go: each GC gets its own name. Type <kbd>@</kbd> to pick it or another name.</p>
+<div id="attach" class="attach" hidden>
+<input type="file" id="files" multiple hidden>
+<button type="button" id="pick"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>Attach photos or files</button>
+<ul id="filelist"></ul>
+<p class="mute">Sent with Send to all, up to 10 files of 25 MB each. When sending one at a time, attach them in the GC yourself.</p>
+</div>
+<button id="sendall" type="button" class="red" hidden>Send to all</button>
+<p id="sendhint" class="mute" hidden>Sends to every selected GC for you in an Edge window, one every few seconds. The first time, log in to Facebook in that window.</p>
+<a id="next" class="btn red" href="#lista">Add a GC first</a>
+<p class="mute tip">Or one at a time: this opens the GC with your message copied. Press <kbd>Ctrl</kbd>+<kbd>V</kbd>, then <kbd>Enter</kbd>.</p>
+<p id="msg" role="status"></p>
+</div></section>
+
+<section id="lista" class="card">
+<div class="row head"><h2>LGU GCs</h2><div class="row"><button id="getnames" class="plain" hidden>Get GC names</button><button id="all" class="plain">Select all</button><button id="none" class="plain">Select none</button><button id="reset">New round</button></div></div>
+<p id="empty">Loading your list…</p>
+<ul id="list"></ul>
+</section>
+</div>
+</main>
+<script src="app.js"></script></body></html>
