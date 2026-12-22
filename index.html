@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LGU GC sender</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%2316307a%27/%3E%3Cpath d=%27M5 11v2a1 1 0 0 0 1 1h2l4 3V7L8 10H6a1 1 0 0 0-1 1zM15 9.5a3.5 3.5 0 0 1 0 5%27 fill=%27none%27 stroke=%27white%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>try{const t=localStorage.getItem('lgu-gc-sender-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
@@ -21,7 +22,7 @@
 <h2>Add GCs</h2>
 <ol class="steps"><li>Open Microsoft Edge and go to facebook.com/messages.</li><li>Open the GC, then copy the link from Edge's address bar.</li><li>Paste it here, one GC link per line, then click Save to list.</li></ol>
 <div><label for="bulk">GC links</label>
-<div class="numbered"><div id="lines" class="gutter" aria-hidden="true">1</div><textarea id="bulk" wrap="off" spellcheck="false" aria-describedby="linkcount" placeholder="https://www.facebook.com/messages/t/1234567890&#10;https://www.facebook.com/messages/t/9876543210"></textarea></div>
+<div class="numbered"><div id="lines" class="gutter" aria-hidden="true">1</div><textarea id="bulk" spellcheck="false" aria-describedby="linkcount" placeholder="https://www.facebook.com/messages/t/1234567890&#10;https://www.facebook.com/messages/t/9876543210"></textarea></div>
 <p id="linkcount" class="mute"></p>
 <p class="mute hint">After saving, the GC names are filled in for you (an Edge window opens for a moment). You can change any name in the list.</p></div>
 <p id="adderr" role="alert" hidden></p>

@@ -150,13 +150,20 @@ $('text').addEventListener('click',mention);
 $('text').addEventListener('blur',()=>setTimeout(hideMenu,100));
 function endEdit(){editing=null;$('bulk').value='';$('addbtn').textContent='Save to list';numberLines()}
 // GC links box: number each line, and count the links.
+// Long links wrap, so each number is given the height its line takes (measured with a hidden copy).
 function numberLines(){
-  const ta=$('bulk'),lines=ta.value.split('\n');
-  $('lines').textContent=lines.map((_,i)=>i+1).join('\n');
-  $('lines').scrollTop=ta.scrollTop;
+  const ta=$('bulk'),g=$('lines'),lines=ta.value.split('\n'),cs=getComputedStyle(ta);
+  const m=document.createElement('div');
+  Object.assign(m.style,{position:'absolute',visibility:'hidden',left:'-9999px',top:'0',width:(ta.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))+'px',font:cs.font,lineHeight:cs.lineHeight,letterSpacing:cs.letterSpacing,whiteSpace:'pre-wrap',overflowWrap:'anywhere',wordBreak:'break-all'});
+  for(const l of lines)m.append(Object.assign(document.createElement('div'),{textContent:l||'\u200b'}));
+  document.body.append(m);
+  g.replaceChildren(...[...m.children].map((d,i)=>{const n=document.createElement('div');n.textContent=i+1;n.style.height=d.offsetHeight+'px';return n}));
+  m.remove();
+  g.scrollTop=ta.scrollTop;
   const n=lines.filter(l=>/https:\/\/\S+/.test(l)).length;
   $('linkcount').textContent=n?n+' GC link'+(n>1?'s':'')+' ready to save':'';
 }
+new ResizeObserver(()=>numberLines()).observe($('bulk'));
 $('bulk').addEventListener('input',numberLines);
 $('bulk').addEventListener('scroll',()=>{$('lines').scrollTop=$('bulk').scrollTop});
 // Add GCs from the form: one "name, link" per line.
@@ -291,7 +298,8 @@ $('getnames').onclick=()=>{
   getNames(ids);
 };
 // Send to all needs the local server (npm run dev); hide it when the page is opened as a file.
-if(location.protocol.startsWith('http'))api('status').then(j=>{server=true;$('getnames').hidden=false;$('sendall').hidden=false;$('sendhint').hidden=false;$('attach').hidden=false;$('next').classList.remove('red');if(j.running){setSending(true);poll()}}).catch(()=>{});
+// Only on this computer (npm run dev). On a hosted site such as Vercel there is no server, so do not ask.
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))api('status').then(j=>{server=true;$('getnames').hidden=false;$('sendall').hidden=false;$('sendhint').hidden=false;$('attach').hidden=false;$('next').classList.remove('red');if(j.running){setSending(true);poll()}}).catch(()=>{});
 // Theme: Light or Dark, saved in this browser. Until one is picked, it follows the computer's setting.
 const dark=matchMedia('(prefers-color-scheme: dark)');
 function showTheme(){

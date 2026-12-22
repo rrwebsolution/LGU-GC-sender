@@ -144,8 +144,9 @@ ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 /* GC links box with line numbers: one link per numbered line */
 .numbered{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:light-dark(#fbfcfe,#0f141c);overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .numbered:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
-.gutter{padding:12px 8px 12px 12px;min-width:38px;text-align:right;font:600 13px/24px var(--font);color:var(--mute);background:var(--soft);border-right:1px solid var(--line);white-space:pre;overflow:hidden;user-select:none;font-variant-numeric:tabular-nums}
-#bulk{min-height:168px;display:block;border:0;border-radius:0;background:none;box-shadow:none;line-height:24px;font-size:14px;white-space:pre;overflow-x:auto;resize:vertical}
+.gutter{padding:12px 8px 12px 12px;min-width:38px;text-align:right;font:600 13px/22px var(--font);color:var(--mute);background:var(--soft);border-right:1px solid var(--line);overflow:hidden;user-select:none;font-variant-numeric:tabular-nums}
+.gutter div{overflow:hidden}
+#bulk{min-height:168px;display:block;border:0;border-radius:0;background:none;box-shadow:none;line-height:22px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;overflow-x:hidden;resize:vertical}
 #bulk:focus{box-shadow:none}
 #linkcount{margin-top:6px}
 #linkcount:empty{display:none}
