@@ -325,8 +325,19 @@ $('getnames').onclick=()=>{
 // Send to all needs the local server (npm run dev); hide it when the page is opened as a file.
 // Send to all, attachments and GC names need the local app (npm run dev) on this computer.
 // On a hosted copy (Vercel) they appear when the local app is running and lists this site in config.json.
-if(location.protocol.startsWith('http')&&(LOCAL||location.protocol==='https:'))api('status').then(j=>{server=true;$('getnames').hidden=false;$('sendall').hidden=false;$('sendhint').hidden=false;$('attach').hidden=false;$('next').classList.remove('red');if(j.running){setSending(true);poll()}})
-  .catch(()=>{if(!LOCAL){$('sendhint').hidden=false;$('sendhint').textContent='To use Send to all, attachments and GC names here, run npm run dev on your computer, then reload this page.'}});
+function useLocal(j){server=true;$('setupbox').hidden=true;$('getnames').hidden=false;$('sendall').hidden=false;$('sendhint').hidden=false;$('attach').hidden=false;$('next').classList.remove('red');if(j.running){setSending(true);poll()}}
+if(location.protocol.startsWith('http')&&(LOCAL||location.protocol==='https:'))api('status').then(useLocal)
+  .catch(()=>{if(!LOCAL)$('setupbox').hidden=false});
+// After downloading the setup, keep checking until the app is running on this computer (up to 15 minutes).
+let waitSetup=0;
+$('setupdl').addEventListener('click',()=>{
+  if(waitSetup)return;
+  const end=Date.now()+15*60*1000;
+  waitSetup=setInterval(()=>{
+    if(Date.now()>end){clearInterval(waitSetup);waitSetup=0;return}
+    api('status').then(j=>{clearInterval(waitSetup);waitSetup=0;useLocal(j);say('This computer is set up. Send to all is ready.')}).catch(()=>{});
+  },4000);
+});
 // Theme: Light or Dark, saved in this browser. Until one is picked, it follows the computer's setting.
 const dark=matchMedia('(prefers-color-scheme: dark)');
 function showTheme(){

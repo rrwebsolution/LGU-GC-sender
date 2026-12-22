@@ -12,6 +12,12 @@ Use another port with `PORT=4000` (PowerShell: `$env:PORT=4000; npm run dev`).
 Needs Node and Microsoft Edge (or Google Chrome) on this computer.
 
 ## Set up another computer
+Easiest: open the Vercel site on that computer and click **Download setup**, then open the downloaded
+`setup-multiple-gc-sender.bat`. It installs Node.js if needed (with winget), downloads the app from GitHub
+(`master` branch) into `%LOCALAPPDATA%\Multiple GC sender\app`, runs `npm install` and turns on auto-start.
+The site notices when it is done. Run the same file again later to update the app.
+
+Or by hand:
 1. Download the app (on GitHub: Code, Download ZIP) and extract it.
 2. Double-click `setup.bat`. It checks Node.js (and opens its download page if missing), runs `npm install`,
    and turns on auto-start. Then it opens the Vercel site.
@@ -82,7 +88,8 @@ The GC list is saved in each browser and site, so it does not carry over between
 - `app.js`: GC list, Send, Send to all progress, counter, saving
 - `server.js`: local server; only reachable from this computer, and only this page can start sending
 - `messenger.js`: controls Edge to send the messages
-- `setup.bat`: one-click setup on a new Windows computer
+- `setup-multiple-gc-sender.bat`: one-file setup downloaded from the site (also updates the app)
+- `setup.bat`: setup from an extracted copy of the app
 - `autostart.js`: turns starting with Windows on or off
 - `config.json`: websites (your hosted copy) allowed to use the local app
 

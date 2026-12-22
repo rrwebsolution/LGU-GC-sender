@@ -57,6 +57,12 @@
 <ul id="filelist"></ul>
 <p class="mute">Sent with Send to all, up to 10 files of 25 MB each. When sending one at a time, attach them in the GC yourself.</p>
 </div>
+<div id="setupbox" class="setupbox" hidden>
+<p><b>Set up this computer for Send to all</b></p>
+<p class="mute">Once per computer, for Send to all, attachments and GC names.</p>
+<a id="setupdl" class="btn red" href="/setup-multiple-gc-sender.bat" download>Download setup</a>
+<p class="mute">Open the downloaded file. If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>. This page notices when it is done.</p>
+</div>
 <button id="sendall" type="button" class="red" hidden>Send to all</button>
 <p id="sendhint" class="mute" hidden>Sends to every selected GC for you in an Edge window, one every few seconds. The first time, log in to Facebook in that window.</p>
 <a id="next" class="btn red" href="#lista">Add a GC first</a>
@@ -78,14 +84,13 @@
 <h3>Use on a new computer</h3>
 <p class="mute">Needed once on each computer for Send to all, attachments and GC names. Without it, this site still sends one GC at a time.</p>
 <ol class="steps">
-<li><span>Download the app: <a href="https://github.com/rrwebsolution/LGU-GC-sender/archive/refs/heads/master.zip">Download ZIP</a>, then right-click the file and choose <b>Extract All</b>.</span></li>
-<li><span>Open the extracted folder and double-click <b>setup.bat</b>. If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</span></li>
-<li><span>If it says Node.js is not installed, install it from the page that opens (LTS), then double-click <b>setup.bat</b> again.</span></li>
-<li><span>When it says <b>Done</b>, this site opens. Reload it if Send to all does not show.</span></li>
+<li><span>On the computer to set up, open this site and click <b>Download setup</b> (in the middle column), or <a href="/setup-multiple-gc-sender.bat" download>download it here</a>.</span></li>
+<li><span>Open the downloaded file. If the browser or Windows warns you, choose <b>Keep</b>, then <b>More info</b> and <b>Run anyway</b>. It installs Node.js if needed (click <b>Yes</b> if Windows asks), downloads the app and sets it up.</span></li>
+<li><span>When it says <b>Done</b>, go back to this site: Send to all appears by itself.</span></li>
 <li><span>If the browser asks to let this site reach devices on your network, click <b>Allow</b>.</span></li>
 <li><span>The first time you use Send to all, log in to Facebook in the Edge window that opens. It stays logged in.</span></li>
 </ol>
-<p class="mute">After that, nothing needs to be run: the app starts by itself, hidden, when you log in to Windows.</p>
+<p class="mute">After that, nothing needs to be run: the app starts by itself, hidden, when you log in to Windows. Run the setup file again later to update the app.</p>
 </section>
 <section>
 <h3>Move your GC list</h3>
